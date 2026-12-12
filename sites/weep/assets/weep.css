@@ -386,3 +386,19 @@ figure.win, .prose figure.win { margin:0; }
   .grid { grid-template-columns:minmax(0,1fr); }
   .search { display:none; }
 }
+
+/* ---------- downloads ----------
+   platform.js swaps a row's download buttons after the first paint; without
+   this the swapped button animates its background in and reads as a glitch.
+   Hover keeps its transition: the class is gone by the next frame. */
+.btn-row.dl-switching .btn { transition:none; }
+
+/* The visitor's own platform in the manual's table of archives, marked by
+   platform.js: a chip after the platform's name. Entirely additive; the row
+   reads the same without it. */
+tr[data-you] td:first-child::after {
+  content:'Yours'; margin-left:.7em; vertical-align:.1em;
+  font-size:9.5px; letter-spacing:.12em; color:var(--btn);
+  border:1px solid color-mix(in srgb, var(--btn) 50%, transparent);
+  border-radius:var(--r-s); padding:2px 7px;
+}

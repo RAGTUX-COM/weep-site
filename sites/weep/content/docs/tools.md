@@ -1,6 +1,6 @@
 ---
 title: The window and its tools
-description: WEEP's islands, tabs and splits, the tui skin, and the tools built so far — Files, Goto, Search, Git, History, Terminal, Run, Settings, Smart Mode, the debugger and the Rust tools.
+description: WEEP's islands, tabs and splits, the tui skin, and the tools built so far — Files, Goto, Search, Git, History, Terminal, Run, Settings, Smart Mode, the debugger, and the tools for Rust, the web, databases, C and C++.
 ---
 
 # The window and its tools
@@ -45,7 +45,14 @@ Multiple carets, find and replace, folding with sticky lines, expand and shrink 
 bracket matching, indent guides, soft wrap, the indenter and auto-pairs, `.editorconfig`,
 autosave, complete statement, and snippets from Fleet's `snippets.json` or VS Code's
 `.code-snippets`. Highlighting is tree-sitter for Rust, JSON, TOML, Markdown, JavaScript
-with JSX, TypeScript and TSX.
+with JSX, TypeScript and TSX, HTML, CSS, SCSS and Less, Vue, Svelte and Astro, C and C++. A
+language inside another (a script or a style sheet in HTML, a Vue file's parts) is
+highlighted, folded and commented as itself.
+
+`vimEmulationEnabled` turns on Vim mode: motions, operators, text objects, the visual
+modes, registers, marks, macros, `.` and the `:` commands, at every caret. Fleet's
+spellchecker underlines typos in prose, comments and strings, with suggestions and a
+project dictionary.
 
 A Markdown file has Fleet's preview beside the editor in Fleet's three layouts
 (`toggle-split-preview`), painted natively. It follows the editor by line, opens a link
@@ -98,8 +105,9 @@ run started, and so does quitting WEEP.
 ## Smart Mode
 
 The toolbar's lightning starts the language servers of the files in the workspace:
-rust-analyzer for Rust, a TypeScript server and ESLint for TypeScript and JavaScript. With
-it on: diagnostics and quick fixes with a preview, semantic highlighting, completion,
+rust-analyzer for Rust, a TypeScript server and ESLint for TypeScript and JavaScript, the
+HTML, CSS and JSON servers, Vue's, Svelte's, Astro's and Tailwind's, and clangd for C and
+C++. With it on: diagnostics and quick fixes with a preview, semantic highlighting, completion,
 parameter info, hover documentation, go to declaration and type declaration, find usages,
 back and forward, inline rename, optimize imports, reformat and format on save, code
 vision and inlay hints. A file may have several servers; their diagnostics and quick fixes
@@ -111,7 +119,8 @@ that says where it looked and offers to install it into WEEP's own folder.
 
 ## The debugger
 
-Over DAP, through lldb-dap: breakpoints in the gutter with conditions, log messages and
+Over DAP, through lldb-dap for Rust, C and C++ and through js-debug for Node and for a
+page in Chrome or Edge: breakpoints in the gutter with conditions, log messages and
 hit counts, the Debug, Breakpoints and Debugger Console tools, stepping, watches, quick
 evaluate, attach to a process, and Fleet's floating debug panel.
 
@@ -122,6 +131,33 @@ Call Hierarchy tool, the Cargo tool with features as check boxes, the Coverage t
 per-line hits in the gutter, help in `Cargo.toml` (versions, outdated dependencies,
 completion), macro expansion, and the Memory, Disassembly and Parallel Stacks tools in the
 debugger. None of them shows until a Rust file is in the workspace.
+
+## The web tools
+
+What WebStorm has and Fleet lacks, shown once a file of the web is in the workspace.
+Reformat Code and a save with `editor.formatOnSave` run the server's formatting, Stylelint,
+ESLint's fixes and Prettier in turn, each the project's own. A `package.json` has run icons
+on its scripts, help with versions and completion, and Node.js as its toolchain, picked from
+the version managers' folders and the project's pin. Vitest, Jest, Mocha and `node:test`
+report into the Tests tool, with run icons at each test and coverage. Colors in a style
+sheet are underlined in themselves.
+
+## The database tools
+
+What DataGrip has, in Fleet's forms: the Database tool with a tree of each connection's
+schemas, tables, columns, keys and indexes; a `.sql` file as a console on a connection, with
+a run icon per statement, completion from the catalog and transactions; and results in a
+data grid that sorts, pages, exports CSV and edits a table's rows in place. SQLite and
+PostgreSQL are built in, DuckDB where the build has it compiled in. A CSV file opens as a
+table. Passwords go to the system's keyring, never to a file.
+
+## C and C++
+
+Highlighting, folding and the Symbols tool work with Smart Mode off; with it on, clangd
+answers once a project root, found by `compile_commands.json`, `compile_flags.txt`,
+`.clangd` or `CMakeLists.txt`. `lsp.clangd.arguments` in your own settings gives it more
+arguments. A `command` row in `run.json` debugs through lldb-dap. There is no test runner
+or build tool for them yet.
 
 ## The common tools
 

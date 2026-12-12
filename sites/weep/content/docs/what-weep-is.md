@@ -33,7 +33,8 @@ Rider's, PyCharm's, GoLand's and IntelliJ IDEA's. The rules they come in under:
   workspace, and WEEP downloads nothing unasked.
 - **No project model, wizard or dialog tree.** A folder is opened.
 
-Rust has its pack today; see the [roadmap](/docs/roadmap/).
+Rust, databases and the web have their packs today, and C and C++ a first part of theirs;
+see the [roadmap](/docs/roadmap/).
 
 ## What carries over from Fleet
 
@@ -60,7 +61,7 @@ Everything not listed here follows Fleet.
 ## What WEEP is not
 
 Out of scope: collaboration, remote workspaces, the JetBrains account, Toolbox, AI. Later
-or never: Vim mode, Docker, SSH and WSL workspaces, the spellchecker, plugin management.
+or never: Docker, SSH and WSL workspaces, plugin management.
 
 ## Clean room
 

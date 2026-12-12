@@ -8,7 +8,7 @@ description: WEEP is free software under the MIT license, from RAGTUX LLC. The l
 
 WEEP is free software published by RAGTUX LLC, a Minnesota limited liability company. This
 page is in ordinary words; the binding text is
-[LICENSE](https://github.com/ragtux/WEEP/blob/main/LICENSE), which governs where the two
+[LICENSE](https://github.com/RAGTUX-COM/WEEP/blob/main/LICENSE), which governs where the two
 differ.
 
 ## The license
@@ -64,7 +64,7 @@ keeps ordinary logs, unshared. Full statement:
 
 | For | Address |
 |---|---|
-| Bugs, patches, feature discussion | [GitHub issues](https://github.com/ragtux/WEEP/issues) |
+| Bugs, patches, feature discussion | [GitHub issues](https://github.com/RAGTUX-COM/WEEP/issues) |
 | Anything else about WEEP | [support@ragtux.com](mailto:support@ragtux.com) |
 | Licensing and legal | [legal@ragtux.com](mailto:legal@ragtux.com) |
 | Security reports | [security@ragtux.com](mailto:security@ragtux.com) |

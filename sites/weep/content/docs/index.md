@@ -26,7 +26,7 @@ This manual covers what is built today; anything missing says so in place.
 
 | Page | What it covers |
 |---|---|
-| [The window and its tools](/docs/tools/) | Islands, tabs and splits, the tui skin, Goto, Search, Git, Terminal, Run, Smart Mode, the debugger, the Rust tools |
+| [The window and its tools](/docs/tools/) | Islands, tabs and splits, the tui skin, Goto, Search, Git, Terminal, Run, Smart Mode, the debugger, the Rust, web and database tools, C and C++ |
 | [Settings](/docs/settings/) | Where `settings.json` lives, how it layers over Fleet's, a workspace's own settings, zoom, the skin |
 | [Themes and keymaps](/docs/themes-and-keymaps/) | The bundled themes, loading a Fleet theme, keymap presets and overrides |
 

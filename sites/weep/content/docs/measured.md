@@ -33,7 +33,7 @@ sizes, colors and words stay Fleet's.
 
 Constants live in one table (`metrics` in `crates/weep/src/theme.rs`), scaled by zoom, and
 each is recorded in
-[`docs/fleet-probe.md`](https://github.com/ragtux/WEEP/blob/main/docs/fleet-probe.md) with
+[`docs/fleet-probe.md`](https://github.com/RAGTUX-COM/WEEP/blob/main/docs/fleet-probe.md) with
 its source — a probe screenshot, a Fleet file — or marked an estimate. Theme tokens are
 named after the Fleet key they read.
 

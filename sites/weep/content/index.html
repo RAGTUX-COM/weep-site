@@ -14,20 +14,22 @@ description: WEEP is a native code editor in Rust on GPUI, in the shape of JetBr
         its theme and keymap files, its measured sizes. Onto that frame come the tools the other
         JetBrains IDEs give each language, on open language servers and debug adapters.
       </p>
-      <div class="btn-row">
-        <a class="btn primary" href="https://github.com/ragtux/WEEP/releases/latest">Download v0.6.0</a>
-        <a class="btn" href="/docs/install/">Build it</a>
+      <div class="btn-row" data-dl-row>
+        <a class="btn primary" data-dl="linux" href="https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-linux-x64.tar.gz">Download for Linux</a>
+        <a class="btn" data-dl="macos" href="https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-macos-universal.zip">Download for macOS</a>
+        <a class="btn" data-dl="windows" href="https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-windows-x64.zip">Download for Windows</a>
         <a class="btn" href="/docs/">Manual</a>
-        <a class="btn" href="https://github.com/ragtux/WEEP">Source</a>
+        <a class="btn" href="https://github.com/RAGTUX-COM/WEEP">Source</a>
       </div>
       <p class="hero-foot">
-        Linux, macOS and Windows archives, or <code>cargo</code> from source. MIT.
-        An independent project, not affiliated with JetBrains.
+        The buttons always fetch the newest release.
+        <a href="/docs/install/">Every archive, checksums and building from source →</a><br>
+        MIT. An independent project, not affiliated with JetBrains.
       </p>
     </div>
     <div class="win" role="img" aria-label="A terminal session: cloning the repository and running WEEP with cargo, followed by a list of what WEEP is made of: Rust on GPUI, tree-sitter syntax, LSP for Smart Mode, DAP for the debugger, and no JVM, account or telemetry.">
       <div class="bar"><span class="tab">sh</span> <span class="r">~/src</span></div>
-<pre><span class="p">$</span> git clone https://github.com/ragtux/WEEP
+<pre><span class="p">$</span> git clone https://github.com/RAGTUX-COM/WEEP
 <span class="p">$</span> cd WEEP
 <span class="p">$</span> cargo run --release -p weep -- .
 
@@ -97,8 +99,8 @@ description: WEEP is a native code editor in Rust on GPUI, in the shape of JetBr
 
 <section class="band">
   <h2>What is in it today</h2>
-  <p class="lede">The Fleet base, M0 to M10, is built. Past it: the Rust tools Fleet lacks, and
-  a language table that TypeScript and JavaScript were the first to join.</p>
+  <p class="lede">The Fleet base, M0 to M10, is built. Past it: the tools Fleet lacks, for Rust,
+  for databases and for the web, and C and C++ on clangd.</p>
   <div class="grid">
     <div class="card">
       <span class="k">Editor <span class="tag now">Built</span></span>
@@ -106,7 +108,8 @@ description: WEEP is a native code editor in Rust on GPUI, in the shape of JetBr
       <p>Multiple carets, find and replace, folding, soft wrap, the indenter, auto-pairs,
       <code>.editorconfig</code>, autosave, snippets, one document per file across tabs and
       splits. Highlighting is tree-sitter on Fleet's <code>textAttributes</code> keys, and
-      Markdown has Fleet's preview, painted natively.</p>
+      Markdown has Fleet's preview, painted natively. Fleet's Vim mode and spellchecker are
+      there too.</p>
     </div>
     <div class="card">
       <span class="k">Workbench <span class="tag now">Built</span></span>
@@ -127,16 +130,19 @@ description: WEEP is a native code editor in Rust on GPUI, in the shape of JetBr
       <h3>Language servers, Fleet's surface</h3>
       <p>Diagnostics, completion, navigation, usages, inline rename, quick fixes, reformat,
       code vision and inlay hints through rust-analyzer — the server Fleet's Rust Smart Mode
-      runs too — and a TypeScript server with ESLint. The debugger runs over DAP through
-      lldb-dap.</p>
+      runs too — and through the servers of TypeScript, HTML, CSS, JSON, Vue, Svelte, Astro,
+      Tailwind and clangd. The debugger runs over DAP: lldb-dap for Rust, C and C++,
+      js-debug for Node and the browser.</p>
     </div>
     <div class="card">
       <span class="k">Past Fleet <span class="tag soon">In progress</span></span>
       <h3>The IDEs' tools, language by language</h3>
       <p>For Rust, after a probe of RustRover: a test runner, call hierarchy, a Cargo tool,
       coverage, <code>Cargo.toml</code> help, and memory, disassembly and parallel stacks in
-      the debugger. Then the tools every IDE has (Problems, Symbols, Bookmarks, TODO) and
-      the database tools; the web comes next.</p>
+      the debugger. Then the tools every IDE has (Problems, Symbols, Bookmarks, TODO), the
+      database tools after DataGrip, and the web after WebStorm: Prettier, ESLint and
+      Stylelint on reformat, <code>package.json</code> scripts, Vitest, Jest and Mocha in the
+      Tests tool. C# is next.</p>
       <p><a href="/docs/roadmap/">The roadmap →</a></p>
     </div>
   </div>
@@ -179,23 +185,26 @@ description: WEEP is a native code editor in Rust on GPUI, in the shape of JetBr
     </div>
     <div class="card">
       <span class="k">Languages</span>
-      <h3>Rust first, then the web</h3>
-      <p>Grammars for Rust, JSON, TOML, Markdown, JavaScript and TypeScript. Rust has the
-      full set of tools; TypeScript and JavaScript have a server and ESLint. Anything else
-      opens as text.</p>
+      <h3>Rust, the web, databases, C and C++</h3>
+      <p>Rust and the web (TypeScript, JavaScript, HTML, CSS, Vue, Svelte, Astro) have the
+      full set: servers, a debugger, tests and the build tool. Databases have a tool, a
+      console and a data grid. C and C++ have clangd and the debugger. Anything else opens
+      as text.</p>
     </div>
     <div class="card">
       <span class="k">Not yet</span>
       <h3>Known gaps</h3>
       <p>The newest work was built and measured on Linux; on macOS and Windows it builds and
-      passes its tests, with nothing measured there again. No debugger but lldb-dap's, and no language pack past Rust
-      yet.</p>
+      passes its tests, with nothing measured there again. C and C++ have no test runner or
+      build tool yet, and C#, Python, Go and Java have no pack.</p>
     </div>
   </div>
-  <div class="btn-row" style="margin-top:44px">
-    <a class="btn primary" href="https://github.com/ragtux/WEEP/releases/latest">Download v0.6.0</a>
+  <div class="btn-row" style="margin-top:44px" data-dl-row>
+    <a class="btn primary" data-dl="linux" href="https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-linux-x64.tar.gz">Download for Linux</a>
+    <a class="btn" data-dl="macos" href="https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-macos-universal.zip">Download for macOS</a>
+    <a class="btn" data-dl="windows" href="https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-windows-x64.zip">Download for Windows</a>
     <a class="btn" href="/docs/install/">Build from source</a>
     <a class="btn" href="/docs/roadmap/">Roadmap</a>
-    <a class="btn" href="https://github.com/ragtux/WEEP">Source and issues</a>
+    <a class="btn" href="https://github.com/RAGTUX-COM/WEEP">Source and issues</a>
   </div>
 </section>

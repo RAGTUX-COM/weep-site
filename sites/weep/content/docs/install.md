@@ -5,14 +5,16 @@ description: The Linux, macOS and Windows archives, building WEEP from source wi
 
 # Download and run
 
-The [latest release](https://github.com/ragtux/WEEP/releases/latest) carries one archive per
-platform, each with the binary and a `.sha256`. Nothing is signed.
+One archive per platform. The links below always fetch the newest release, straight from
+[its page on GitHub](https://github.com/RAGTUX-COM/WEEP/releases/latest); each archive has a
+`.sha256` beside it there (the same address with `.sha256` on its end), and the same archive
+under a name with its version in it. Nothing is signed.
 
 | Platform | Archive | Notes |
 |---|---|---|
-| Linux | `weep-<version>-linux-x64.tar.gz` | Built on Ubuntu 22.04, so glibc 2.35 or newer. Holds `weep` and `install-desktop.sh`, which installs the menu entry and the logo for the current user (see below) |
-| macOS | `weep-<version>-macos-universal.zip` | A `WEEP.app` for both arches. Unnotarized: the first launch needs right-click > Open |
-| Windows | `weep-<version>-windows-x64.zip` | One `weep.exe`, with a static C runtime — no Visual C++ Redistributable |
+| Linux | [`weep-linux-x64.tar.gz`](https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-linux-x64.tar.gz) | Built on Ubuntu 22.04, so glibc 2.35 or newer. Holds `weep` and `install-desktop.sh`, which installs the menu entry and the logo for the current user (see below) |
+| macOS | [`weep-macos-universal.zip`](https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-macos-universal.zip) | A `WEEP.app` for both arches. Unnotarized: the first launch needs right-click > Open |
+| Windows | [`weep-windows-x64.zip`](https://github.com/RAGTUX-COM/WEEP/releases/latest/download/weep-windows-x64.zip) | One `weep.exe`, with a static C runtime — no Visual C++ Redistributable |
 
 ## The icon on Linux
 
@@ -35,7 +37,7 @@ WEEP builds with stable Rust (1.100 or newer); `rust-toolchain.toml` picks it, w
 and clippy.
 
 ```
-git clone https://github.com/ragtux/WEEP
+git clone https://github.com/RAGTUX-COM/WEEP
 cd WEEP
 cargo run --release -p weep -- <folder-or-file>
 ```
@@ -78,5 +80,5 @@ cargo check -p weep                        # the app
 ```
 
 The terminal, run and git crates are tested against a real shell, real processes and real
-git; the LSP crate against a real rust-analyzer, and a real TypeScript server and ESLint
-when they are installed; the DAP crate against a real lldb-dap.
+git; the LSP crate against a real rust-analyzer, and the web's servers and clangd when they
+are installed; the DAP crate against a real lldb-dap and js-debug.

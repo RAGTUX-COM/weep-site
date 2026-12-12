@@ -10,7 +10,7 @@ comparison against Fleet, the coverage script shows every action, setting and th
 claims, and each new constant has its source recorded. The second takes what the other
 JetBrains IDEs have and Fleet lacks, on open servers and tools, in Fleet's forms, unseen
 until its language is in the workspace. Full plan:
-[`docs/roadmap.md`](https://github.com/ragtux/WEEP/blob/main/docs/roadmap.md).
+[`docs/roadmap.md`](https://github.com/RAGTUX-COM/WEEP/blob/main/docs/roadmap.md).
 
 | Milestone | Covers | Status |
 |---|---|---|
@@ -27,7 +27,7 @@ until its language is in the workspace. Full plan:
 | M10 Close the Fleet base | A Fleet pass over the standing estimates; toolchains, snippets, the three-way merge, local history | Done on Linux; macOS and Windows not looked at again |
 | M11 The language seam | A table of languages in place of Rust by name; several servers per file; TypeScript with ESLint as the proof | Built on Linux; builds and passes its tests on macOS and Windows |
 | M12 The common tools | What every JetBrains IDE has: Problems, Structure, Bookmarks, TODO; Tests, Coverage and the build tool for any language | Built on Linux; builds and passes its tests on macOS and Windows |
-| Language packs | After Rust: databases, the web, then C# and F#, Python, Go, Java and Kotlin | Databases built; the rest planned, in that order |
+| Language packs | After Rust: databases, the web, then C# and F#, Python, Go, Java and Kotlin | Databases and the web built; C and C++ have clangd and the debugger; the rest planned, in that order |
 
 ## Coverage against Fleet 1.48.261
 
@@ -42,5 +42,5 @@ Fleet describes most of its surface as data; a script counts it. As of 2026-12-0
 
 ## Later or never
 
-Vim mode, the spellchecker, Docker, SSH and WSL workspaces, collaboration, AI, Toolbox,
-plugin management and surveys.
+Docker, SSH and WSL workspaces, collaboration, AI, Toolbox, plugin management and surveys.
+Vim mode and the spellchecker, once on this list, are built.
