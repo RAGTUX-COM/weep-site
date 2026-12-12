@@ -6,10 +6,11 @@
 // does is narrow the offer:
 //
 //   - in a [data-dl-row], the matching [data-dl] button becomes the primary one
-//     and the other two are hidden (the manual's Download and run page, where
-//     the top bar's Download leads, lists all three);
-//   - on the Download and run page, the table row holding the visitor's archive
-//     is marked [data-you], which the stylesheet gives a "Yours" chip.
+//     and the other two are hidden (the Get WEEP band at the page's end, where
+//     the top bar's Download leads, carries all three);
+//   - the matching .dl-grid card of the landing page's Get WEEP band, and on
+//     the Download and run page the table row holding the visitor's archive,
+//     are marked [data-you], which the stylesheet gives a "Yours" chip.
 //
 // The addresses are GitHub's "latest release" ones, which need a file name
 // that does not change from release to release: WEEP's release workflow
@@ -55,6 +56,14 @@
     void row.offsetWidth;   // apply it before the transitions come back
     requestAnimationFrame(function () { row.classList.remove('dl-switching'); });
   });
+
+  // The landing page's Get WEEP band: all three cards stay, the visitor's is
+  // marked and the others' buttons step back.
+  var card = document.querySelector('.dl-grid [data-platform="' + me + '"]');
+  if (card) {
+    card.setAttribute('data-you', '');
+    card.parentNode.setAttribute('data-known', '');
+  }
 
   // The manual's table of archives: mark the visitor's row.
   each(document.querySelectorAll('td a[href$="/' + files[me].file + '"]'), function (a) {

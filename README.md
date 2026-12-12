@@ -126,11 +126,18 @@ WEEP's release workflow attaches each archive as `weep-linux-x64.tar.gz`,
 `weep-macos-universal.zip` and `weep-windows-x64.zip` (each with a `.sha256`) beside the
 versioned ones. A release without those names breaks the links.
 
+The landing page offers them twice: in the hero as a button of two lines with the
+platform's mark, wearing the selected tab's ring, and at the page's end as the Get WEEP band
+(`#download`, where the top bar's Download leads), a card per platform. The marks are WEEP's
+own drawings (a prompt, a command key, a window of four panes), no platform's logo. The
+styles are under "downloads" in `weep.css`.
+
 All three links are in the markup. `assets/platform.js` (named in `site.json`'s `scripts`)
 reads the visitor's platform from the browser and, in a row marked `data-dl-row`, keeps the
-matching `data-dl` button and hides the other two; on the Download and run page it marks
-the visitor's row of the table. Without the script, or on a phone, all three stand. Nothing
-is asked of any server for this.
+matching `data-dl` button and hides the other two; in the band it marks the visitor's card
+(`data-you`: the selected tab's fill, a "Yours" chip) and lets the other two cards' buttons
+step back; on the Download and run page it marks the visitor's row of the table. Without
+the script, or on a phone, all three stand alike. Nothing is asked of any server for this.
 
 The version shown in the hero's badge and in the two notices (`content/index.html`,
 `content/docs/index.md`) is still text, changed by hand at a release.

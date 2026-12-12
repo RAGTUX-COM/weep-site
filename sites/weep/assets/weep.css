@@ -388,17 +388,60 @@ figure.win, .prose figure.win { margin:0; }
 }
 
 /* ---------- downloads ----------
-   platform.js swaps a row's download buttons after the first paint; without
+   The one thing on the landing page that is asked of the reader, so the one
+   thing drawn larger than the rest: a button of two lines with the platform's
+   mark in the hero, and a band of three cards, #download, at the page's end.
+   The marks are WEEP's own drawings (a prompt, a command key, a window of four
+   panes), no platform's logo. */
+.os { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+.dl-row { gap:10px; }
+.btn.dl-btn {
+  display:inline-flex; align-items:center; gap:14px; text-align:left;
+  padding:11px 22px 11px 16px; border-radius:var(--r);
+}
+.dl-btn .os { width:26px; height:26px; }
+.dl-btn span { display:flex; flex-direction:column; line-height:1.3; }
+.dl-btn b { font-size:15px; font-weight:700; letter-spacing:-.01em; }
+.dl-btn small { font-size:11px; font-weight:400; opacity:.78; }
+/* The primary one wears the selected tab's ring, so it is found before the
+   headline is read; it widens under the pointer. */
+.dl-btn.primary { box-shadow:0 0 0 4px var(--accent-soft); transition:background-color .13s ease-out, box-shadow .13s ease-out; }
+.dl-btn.primary:hover { box-shadow:0 0 0 6px var(--accent-soft); }
+.hero .hero-foot { margin:16px 0 0; }
+.hero-more { margin-top:26px; }
+.hero-more .btn { padding:6px 14px; font-size:12px; font-weight:400; }
+
+.dl-grid { grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+.card.dl { display:flex; flex-direction:column; padding:26px 26px 22px; }
+.card.dl > .os { width:34px; height:34px; stroke-width:1; color:var(--accent); margin-bottom:16px; }
+.card.dl h3 { font-size:1.25rem; letter-spacing:-.02em; margin:0 0 .5em; }
+.card.dl > p { flex:1; }
+.card.dl .btn {
+  display:flex; flex-direction:column; align-items:center; text-align:center; margin-top:22px;
+  padding:11px 16px; font-size:14px; border-radius:var(--r);
+}
+.card.dl .btn span { font-size:11px; font-weight:400; opacity:.78; }
+.card.dl .dl-foot { flex:none; margin-top:14px; font-size:11.5px; color:var(--dim); text-align:center; }
+/* The visitor's own platform, marked by platform.js: the selected tab's fill
+   and frame, and a chip in the heading. Entirely additive; the card reads the
+   same without it. */
+.card.dl[data-you] { background:var(--accent-soft); box-shadow:inset 0 0 0 1px rgba(157,79,207,.5); }
+.card.dl[data-you] h3::after, tr[data-you] td:first-child::after {
+  content:'Yours'; margin-left:.7em; vertical-align:.18em;
+  font-size:9.5px; font-weight:400; letter-spacing:.12em; color:var(--accent);
+  border:1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius:var(--r-s); padding:2px 7px;
+}
+/* Where a platform is known, the other two cards' buttons step back. */
+.dl-grid[data-known] .card.dl:not([data-you]) .btn { background:var(--btn2); color:var(--head); }
+.dl-grid[data-known] .card.dl:not([data-you]) .btn:hover { background:var(--btn2-hover); }
+
+/* platform.js swaps a row's download buttons after the first paint; without
    this the swapped button animates its background in and reads as a glitch.
    Hover keeps its transition: the class is gone by the next frame. */
 .btn-row.dl-switching .btn { transition:none; }
 
-/* The visitor's own platform in the manual's table of archives, marked by
-   platform.js: a chip after the platform's name. Entirely additive; the row
-   reads the same without it. */
-tr[data-you] td:first-child::after {
-  content:'Yours'; margin-left:.7em; vertical-align:.1em;
-  font-size:9.5px; letter-spacing:.12em; color:var(--btn);
-  border:1px solid color-mix(in srgb, var(--btn) 50%, transparent);
-  border-radius:var(--r-s); padding:2px 7px;
+@media (max-width:600px) {
+  .dl-row .dl-btn { width:100%; }
 }
