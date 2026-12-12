@@ -1,4 +1,4 @@
-// Made by tools/site/make_mock.py: the first lines of real files of the repository,
+// Made by tools/make_mock.py: the first lines of real files of WEEP's repository,
 // for the window mockup on the landing page (mock.js). Not edited by hand.
 window.WEEP_MOCK = { files: [
   { path: "crates/weep-lsp/src/markup.rs", lines: [
@@ -107,11 +107,11 @@ window.WEEP_MOCK = { files: [
     "serde_json.workspace = true",
     "lsp-types.workspace = true",
     "weep-text.workspace = true",
+    "# The web pack: a JSON schema fetched for the JSON server, only when",
+    "# `weep.json.schemaDownload.enable` is on (`schemas`).",
+    "ureq.workspace = true",
     "",
     "[dev-dependencies]",
-    "# The gutter marks' candidates in the tests against the real servers.",
-    "weep-syntax.workspace = true",
-    "tempfile.workspace = true",
   ] },
   { path: "crates/weep/assets/themes/dark.json", lines: [
     "{",
@@ -193,13 +193,13 @@ window.WEEP_MOCK = { files: [
     "    \"crates/weep-history\",",
     "    \"crates/weep-markdown\",",
     "    \"crates/weep-db\",",
-    "    \"crates/ztracing\",",
+    "    \"crates/weep-format\",",
+    "    \"crates/weep-npm\",",
+    "    \"crates/weep-vim\",",
+    "    \"crates/weep-spell\",",
     "]",
+    "exclude = [\"crates/tree-sitter-scss\"]",
     "",
     "[workspace.package]",
-    "version = \"0.4.0\"",
-    "edition = \"2021\"",
-    "rust-version = \"1.85\"",
-    "license = \"MIT\"",
   ] },
 ] };

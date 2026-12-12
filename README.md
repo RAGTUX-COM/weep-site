@@ -9,8 +9,13 @@ npm run serve   # build, then serve it on http://localhost:4321/
 npm run watch   # the same, rebuilding on every change
 ```
 
-From the repository root, `just site` and `just site-serve` do the same. On a Mac
-without node, `nix-shell -p nodejs --run 'just site'`.
+`just build` and `just serve` do the same. On a Mac without node,
+`nix-shell -p nodejs --run 'just build'`.
+
+This repository was the `site/` folder of [WEEP](https://github.com/RAGTUX-COM/WEEP)'s
+until 2026-12-12, and its history up to then is that folder's. Paths below such as
+`crates/weep/...` and `docs/...` are WEEP's repository; `just mock` and `just media` read a
+checkout of it, `../weep` unless `WEEP_REPO` names another.
 
 The build exits 1 if any internal link or in-page anchor does not resolve, so a
 cross-reference into the manual cannot rot unnoticed.
@@ -27,7 +32,7 @@ merged, with two deliberate exceptions:
 - `lib/highlight.mjs` highlights `weep` as a shell command, where Scoria's copy
   knows `scoria`.
 
-Hence the slightly redundant `site/sites/weep/`.
+Hence the slightly redundant `sites/weep/`.
 
 ## Layout
 
@@ -39,10 +44,10 @@ lib/template.mjs       the page shell: top bar, sidebar, on-this-page, pager, fo
 shared/                copied into /assets — site.css, site.js, Fira fonts
 sites/weep/site.json   host, nav, sidebar order, footer, the CTA button
 sites/weep/content/    the pages; .md is rendered, .html is passed through
-sites/weep/assets/     logo.svg, favicon.svg, weep.css, weep.js and JetBrains Mono, over shared/
-sites/weep/assets/img/app/  the README's screenshots, re-cut by `just site-media`
+sites/weep/assets/     logo.svg, favicon.svg, weep.css, weep.js, platform.js and JetBrains Mono, over shared/
+sites/weep/assets/img/app/  WEEP's README screenshots, re-cut by `just media`
 sites/weep/assets/mock.*    the landing page's window mockup: mock.css and mock.js by hand,
-                       mock-icons.svg and mock-data.js made by `just site-mock`
+                       mock-icons.svg and mock-data.js made by `just mock`
 dist/weep/             the output to deploy (gitignored)
 ```
 
@@ -91,8 +96,8 @@ corrected here by hand. The toolbar's panel buttons, the gaps between islands
 tool's check boxes and commit, and Search over the files shown all answer;
 nothing is edited or saved.
 
-`just site-mock` (`tools/site/make_mock.py`) cuts its two generated files out of
-the repository: `mock-icons.svg`, a sprite of the app's own icons (WEEP's
+`just mock` (`tools/make_mock.py`) cuts its two generated files out of
+WEEP's repository: `mock-icons.svg`, a sprite of the app's own icons (WEEP's
 drawings and the Apache-licensed expui ones, credited in the file), and
 `mock-data.js`, the first lines of a few real source files. Run it again when
 those files or icons change. The window is the one place the site sets text in
@@ -111,6 +116,24 @@ are copies of `emoji_u1f972.svg` and `logo-small.svg` in
 `crates/weep/assets/icons/noto`, and `docs/img/marks/weep.svg`, the README's
 mark, is a copy of the first. Both are Apache 2.0;
 `assets/LICENSE-Noto-Emoji.txt` ships beside them and the legal page links to it.
+
+## The downloads
+
+Every download link is GitHub's address for a file of the newest release,
+`https://github.com/RAGTUX-COM/WEEP/releases/latest/download/<file>`, so the site needs no
+rebuild when a release is made. That address needs a file name without a version in it:
+WEEP's release workflow attaches each archive as `weep-linux-x64.tar.gz`,
+`weep-macos-universal.zip` and `weep-windows-x64.zip` (each with a `.sha256`) beside the
+versioned ones. A release without those names breaks the links.
+
+All three links are in the markup. `assets/platform.js` (named in `site.json`'s `scripts`)
+reads the visitor's platform from the browser and, in a row marked `data-dl-row`, keeps the
+matching `data-dl` button and hides the other two; on the Download and run page it marks
+the visitor's row of the table. Without the script, or on a phone, all three stand. Nothing
+is asked of any server for this.
+
+The version shown in the hero's badge and in the two notices (`content/index.html`,
+`content/docs/index.md`) is still text, changed by hand at a release.
 
 ## Deploying
 
