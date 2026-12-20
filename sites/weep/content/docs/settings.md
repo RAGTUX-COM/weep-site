@@ -26,8 +26,9 @@ A setting Fleet has no key for is WEEP's own and starts with `weep.`; no Fleet k
 
 `open-settings` shows Fleet's Settings pages as an editor tab. Each control is bound to its
 key, shows Fleet's default, marks a change and writes it to WEEP's `settings.json`, or
-with the workspace scope chosen to the workspace's `.fleet/settings.json`. The Plugins and
-AI pages are not built.
+with the workspace scope chosen to the workspace's `.fleet/settings.json`. Its Plugins link
+opens the Plugins tab, where packs are turned on and off ([Writing a pack](/docs/packs/)).
+The AI page is not built.
 
 ## Zoom
 

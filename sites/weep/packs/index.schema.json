@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weep.cc/packs/index.schema.json",
+  "title": "WEEP's pack index",
+  "description": "The packs listed on weep.cc, format 1. WEEP fetches it only when `weep.packs.index.enable` is true in the user's own settings, and checks an archive's size and SHA-256 against its entry before unpacking it. Ids are unique (a rule this schema cannot say; tools/packs.mjs checks it).",
+  "type": "object",
+  "required": ["format", "packs"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "description": "The index's format. A change an older WEEP would misread makes a new number; WEEP refuses a format it does not know.",
+      "const": 1
+    },
+    "packs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "name", "version", "description", "capabilities", "archive", "license", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The pack's id, as its pack.toml has it: ASCII letters, digits and `-`, at most 64.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]{1,64}$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "version": {
+          "description": "major.minor.patch, as its pack.toml has it.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "world": {
+          "description": "The WIT world its component is written against; absent for a pack that is data only.",
+          "type": "string",
+          "pattern": "^weep:pack@[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
+        "archive": {
+          "type": "object",
+          "required": ["url", "size", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "description": "Where the pack's .zip is, over HTTPS.",
+              "type": "string",
+              "pattern": "^https://[^\\s]+\\.zip$",
+              "maxLength": 2048
+            },
+            "size": {
+              "description": "The archive's bytes.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 67108864
+            },
+            "sha256": {
+              "description": "The archive's SHA-256, in lowercase hex.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "license": {
+          "description": "The pack's licence, as an SPDX expression.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.+() -]{1,64}$"
+        },
+        "source": {
+          "description": "The pack's source repository, over HTTPS.",
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 2048
+        }
+      }
+    },
+    "capabilities": {
+      "description": "Its pack.toml's [capabilities] table, as JSON: what it asks for. Each is off unless true. `network` is never granted.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "readDocument": { "type": "boolean" },
+        "editDocument": { "type": "boolean" },
+        "readWorkspace": { "type": "boolean" },
+        "writeWorkspace": { "type": "boolean" },
+        "data": { "type": "boolean" },
+        "processes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 4096 }
+        }
+      }
+    }
+  }
+}

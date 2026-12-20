@@ -5,9 +5,11 @@
   "description": "The static site behind weep.cc.",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs weep",
-    "serve": "node build.mjs weep --serve",
-    "watch": "node build.mjs weep --serve --watch"
+    "test": "node --test tools/packs.test.mjs",
+    "packs": "node tools/packs.mjs --check",
+    "build": "node tools/packs.mjs && node build.mjs weep",
+    "serve": "node tools/packs.mjs && node build.mjs weep --serve",
+    "watch": "node tools/packs.mjs && node build.mjs weep --serve --watch"
   },
   "dependencies": {
     "marked": "^18.4.0"

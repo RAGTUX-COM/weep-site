@@ -8,11 +8,11 @@ default:
 
 # Build weep.cc into dist/weep (needs node; on macOS without it: nix-shell -p nodejs --run 'just build')
 build:
-    npm install --silent && node build.mjs weep
+    npm install --silent && node tools/packs.mjs && node build.mjs weep
 
 # Build weep.cc and serve it on http://localhost:4321/
 serve:
-    npm install --silent && node build.mjs weep --serve
+    npm install --silent && node tools/packs.mjs && node build.mjs weep --serve
 
 # Re-cut the site's copy of WEEP's README screenshots from its docs/img/app (1600 px wide)
 media:
@@ -25,3 +25,7 @@ media:
 # Cut the landing page's window mockup's icons and file excerpts out of the WEEP checkout
 mock:
     python3 tools/make_mock.py {{weep}}
+
+# Check the pack index's entries and the hosted packs' pins, writing nothing
+packs:
+    node tools/packs.mjs --check

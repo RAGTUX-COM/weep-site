@@ -18,6 +18,7 @@
     { "text": "Manual", "url": "/docs/" },
     { "text": "Roadmap", "url": "/docs/roadmap/" },
     { "text": "Source", "url": "https://github.com/RAGTUX-COM/WEEP" },
+    { "text": "Packs", "url": "/packs/" },
     { "text": "This site's source", "url": "https://github.com/RAGTUX-COM/weep-site" },
     { "text": "Legal", "url": "/legal/" },
     { "text": "ragtux.com", "url": "https://ragtux.com/" }
@@ -38,6 +39,12 @@
         { "text": "The window and its tools", "url": "/docs/tools/" },
         { "text": "Settings", "url": "/docs/settings/" },
         { "text": "Themes and keymaps", "url": "/docs/themes-and-keymaps/" }
+      ]
+    },
+    {
+      "title": "Packs",
+      "items": [
+        { "text": "Writing a pack", "url": "/docs/packs/" }
       ]
     },
     {

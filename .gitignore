@@ -1,2 +1,5 @@
 node_modules/
 dist/
+# Made by tools/packs.mjs from sites/weep/packs/ at every build
+sites/weep/static/packs/
+sites/weep/content/packs/

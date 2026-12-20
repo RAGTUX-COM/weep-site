@@ -7,6 +7,8 @@ npm install     # one dependency: marked
 npm run build   # -> dist/weep
 npm run serve   # build, then serve it on http://localhost:4321/
 npm run watch   # the same, rebuilding on every change
+npm test        # the pack index's validator, zip and words (tools/packs.test.mjs)
+npm run packs   # check the pack index's entries and hosted pins, writing nothing
 ```
 
 `just build` and `just serve` do the same. On a Mac without node,
@@ -48,6 +50,9 @@ sites/weep/assets/     logo.svg, favicon.svg, weep.css, weep.js, platform.js and
 sites/weep/assets/img/app/  WEEP's README screenshots, re-cut by `just media`
 sites/weep/assets/mock.*    the landing page's window mockup: mock.css and mock.js by hand,
                        mock-icons.svg and mock-data.js made by `just mock`
+sites/weep/packs/      the pack index's sources: its schema, one entry per pack, hosted packs' folders
+tools/packs.mjs        the pack index: validates the entries, zips and pins hosted packs, writes
+                       static/packs/ (index.json, the schema, the zips) and content/packs/index.html
 dist/weep/             the output to deploy (gitignored)
 ```
 
@@ -56,6 +61,26 @@ takes `title`, `description`, `layout` (`doc` or `page`) and `noindex`; pages
 under `/docs` default to the `doc` layout. The sidebar order lives in
 `site.json`, and the prev/next pager follows it, so a new page has to be added
 there to be reachable.
+
+## The pack index
+
+WEEP can read a list of packs (its plugins) from `https://weep.cc/packs/index.json`, only
+when `weep.packs.index.enable` is true in a user's own settings (WEEP's `docs/plugins.md`,
+step 6). `npm run build` runs `tools/packs.mjs` before `build.mjs`. It reads
+`sites/weep/packs/`: `index.schema.json` (the format, format 1) and one file per pack in
+`entries/`, each checked against the schema by a small validator in the same file (it knows
+the schema's keywords and refuses one it does not, so the schema cannot say more than is
+checked), plus the rules a schema cannot say: one entry per id, a file named for its id. A
+pack that weep.cc hosts has its folder in `hosted/<id>/`; the build zips it reproducibly and
+fails unless the zip's size and SHA-256 are the entry's. It then writes, gitignored and made
+again each time, `sites/weep/static/packs/` (the index, its schema and the hosted zips,
+copied to `/packs/` by the builder's `static/`) and the listing page
+`sites/weep/content/packs/index.html` (`/packs/`). `build.mjs` is not changed, so the
+vendored builder stays byte-identical.
+
+The index holds the sample pack (WEEP's `examples/pack`, `hosted/sample/`), pinned at
+87,935 bytes. `sites/weep/packs/README.md` says how an entry is reviewed. The manual's
+[Writing a pack](sites/weep/content/docs/packs.md) says how a pack is made and listed.
 
 ## The look
 
@@ -144,7 +169,7 @@ The version shown in the hero's badge and in the two notices (`content/index.htm
 
 ## Deploying
 
-`dist/weep` is plain static files. `404.html`, `robots.txt`, `sitemap.xml` and
-`search-index.json` are generated; search is client-side against that index,
+`dist/weep` is plain static files. `404.html`, `robots.txt`, `sitemap.xml`,
+`search-index.json` and `packs/` are generated; search is client-side against that index,
 and there is no server. Serve it from the web root of weep.cc with the host
 answering unknown paths with `404.html`.

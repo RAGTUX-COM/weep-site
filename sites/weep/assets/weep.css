@@ -445,3 +445,11 @@ figure.win, .prose figure.win { margin:0; }
 @media (max-width:600px) {
   .dl-row .dl-btn { width:100%; }
 }
+
+/* ---------- the pack index's listing (/packs/, made by tools/packs.mjs) ---------- */
+.pack-entry { margin-top:2em; }
+.pack-entry h2 small { font-size:.7em; font-weight:400; color:var(--dim); margin-left:.4em; }
+.pack-entry th { white-space:nowrap; vertical-align:top; text-align:left; }
+.pack-entry td ul { margin:0; padding-left:1.1em; }
+.pack-entry li.warn { color:var(--warn); }
+.pack-entry td code { word-break:break-all; }
