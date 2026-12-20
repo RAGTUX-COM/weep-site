@@ -80,7 +80,8 @@ section = "zig"
 optional = true
 ```
 
-A pair is a two-item array (`block_comment = ["/*", "*/"]`); an enum is its variant's name
+The rows name the grammar `zig`, so the pack carries `grammars/zig/` (below); without it
+`--check-pack` refuses the language. A pair is a two-item array (`block_comment = ["/*", "*/"]`); an enum is its variant's name
 (`roots = "marker"`) or a one-key table (`marker = { files = ["*.x"] }`). A server's
 `defaults` and `init_options` are JSON text in a string. The bundled packs in WEEP's
 repository (`packs/c-cpp`, `packs/toml`, `packs/web`) are complete examples.
