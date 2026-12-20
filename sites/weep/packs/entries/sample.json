@@ -2,13 +2,15 @@
   "id": "sample",
   "name": "Sample",
   "version": "0.2.0",
-  "description": "WEEP's sample pack, the place to start one of your own: a word count action, a TAP test runner, a Words tool, a status item and a settings page.",
+  "description": "WEEP's sample pack, the place to start one of your own: a word count action, a TAP test runner, a Words tool, a status item, code vision with gutter marks, a Goto group and a settings page.",
   "world": "weep:pack@0.2.0",
-  "capabilities": { "readDocument": true },
+  "capabilities": {
+    "readDocument": true
+  },
   "archive": {
     "url": "https://weep.cc/packs/sample-0.2.0.zip",
-    "size": 87935,
-    "sha256": "7b3d2d21a6aee72b468c9c208f52ffb544d2bfec5893d3619cc0d44f4684fa22"
+    "size": 102888,
+    "sha256": "2e77d57521b79abefe71d645c2665026e5d42cbcc16bf223daa8ef2d73d3c904"
   },
   "license": "MIT",
   "source": "https://github.com/RAGTUX-COM/WEEP/tree/main/examples/pack"
