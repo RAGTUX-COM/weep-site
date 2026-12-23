@@ -148,8 +148,8 @@ What DataGrip has, in Fleet's forms: the Database tool with a tree of each conne
 schemas, tables, columns, keys and indexes; a `.sql` file as a console on a connection, with
 a run icon per statement, completion from the catalog and transactions; and results in a
 data grid that sorts, pages, exports CSV and edits a table's rows in place. SQLite and
-PostgreSQL are built in, DuckDB where the build has it compiled in. A CSV file opens as a
-table. Passwords go to the system's keyring, never to a file.
+PostgreSQL are built in; DuckDB is loaded from the system's library, or installed into
+WEEP's folder on a click. A CSV file opens as a table. Passwords go to the system's keyring, never to a file.
 
 ## C and C++
 
