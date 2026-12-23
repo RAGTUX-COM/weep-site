@@ -5,10 +5,8 @@
    The colours are Fleet Dark's (crates/weep/assets/themes/dark.json), each named
    by the key it is read from, and the sizes are the app's own
    (crates/weep/src/theme.rs, `metrics`), named beside each rule. The window
-   keeps this one theme whatever the page's, as a screenshot would. */
-
-@font-face { font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/inter-400.woff2) format('woff2'); }
-@font-face { font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/inter-600.woff2) format('woff2'); }
+   keeps this one theme whatever the page's, as a screenshot would. Inter and
+   JetBrains Mono are declared in weep.css. */
 
 .mock-desk { padding:20px 20px 10px; }
 .mock {

@@ -8,7 +8,7 @@
   "mark": "/assets/logo.svg",
   "cta": { "text": "Download", "url": "/#download" },
   "styles": ["/assets/weep.css"],
-  "scripts": ["/assets/weep.js", "/assets/platform.js"],
+  "scripts": ["/assets/platform.js"],
   "nav": [
     { "text": "Manual", "url": "/docs/" },
     { "text": "Roadmap", "url": "/docs/roadmap/" },

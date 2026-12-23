@@ -46,7 +46,7 @@ lib/template.mjs       the page shell: top bar, sidebar, on-this-page, pager, fo
 shared/                copied into /assets — site.css, site.js, Fira fonts
 sites/weep/site.json   host, nav, sidebar order, footer, the CTA button
 sites/weep/content/    the pages; .md is rendered, .html is passed through
-sites/weep/assets/     logo.svg, favicon.svg, weep.css, weep.js, platform.js and JetBrains Mono, over shared/
+sites/weep/assets/     logo.svg, favicon.svg, weep.css, platform.js, Inter and JetBrains Mono, over shared/
 sites/weep/assets/img/app/  WEEP's README screenshots, re-cut by `just media`
 sites/weep/assets/mock.*    the landing page's window mockup: mock.css and mock.js by hand,
                        mock-icons.svg and mock-data.js made by `just mock`
@@ -85,25 +85,19 @@ The index holds the sample pack (WEEP's `examples/pack`, `hosted/sample/`), pinn
 ## The look
 
 `shared/site.css` is the vendored stylesheet and is not edited here. Everything
-that makes weep.cc look like itself is in `sites/weep/assets/weep.css`: the page
-is drawn as the editor's own window in its Dark Purple theme, and kept plain.
+that makes weep.cc look like itself is in `sites/weep/assets/weep.css`. The site
+is a page about the editor, not the editor's window: it borrows none of the
+app's themes, islands or highlights, and the one place the editor is drawn is
+the landing page's mockup, as a picture.
 
-- Islands. The page is the window's background and every block of content a
-  rounded panel on it, 8 px apart with 8 px corners (the app's `ISLAND_RADIUS`),
-  with no frames and no shadows. The manual is three of them: the sidebar, the
-  page and its outline. The top bar and the footer sit on the window itself.
-- The colours are the theme file's
-  (`crates/weep/assets/themes/dark_purple.json`), each token commented with the
-  key it is read from. The light theme is Fleet Light's greys with the same
-  purples.
-- The resize highlight. In a gap between two islands a 2 px line follows the
-  pointer, brightest beside it and fading out along the gap, in the theme's
-  `highlight.resize` colour. `assets/weep.js` (named in `site.json`'s
-  `scripts`) only writes the pointer's place into `--px` and `--py`; the line
-  is a gradient fixed to the viewport, painted by pseudo-elements of the
-  islands. Without the script or a hovering pointer there is no line.
-- One face, JetBrains Mono, for everything. Ligatures are off, so a file name
-  keeps the characters typed.
+- Inter for everything that is read: headlines large, bold and tight, prose at
+  16 px. JetBrains Mono only for code, commands, file names and the small labels
+  that name them, with ligatures off, so a file name keeps the characters typed.
+- Neutral ink on paper, light and dark, with hairline rules and frames in place
+  of filled panels. The primary button is ink, not a colour.
+- The two colours are the logo's: the tear's blue (`--accent`) for links and
+  focus, the face's yellow (`--sun`) for the few marks that should be found
+  first (the headline's underline, the version's dot, a notice's edge, "Yours").
 
 The landing page's own blocks (`.hero-cols`, `.hero-words`, `.win` with its
 `.tab`, `.pair`) are in the same file. The window mockup has its own, `mock.css`.
@@ -125,9 +119,12 @@ nothing is edited or saved.
 WEEP's repository: `mock-icons.svg`, a sprite of the app's own icons (WEEP's
 drawings and the Apache-licensed expui ones, credited in the file), and
 `mock-data.js`, the first lines of a few real source files. Run it again when
-those files or icons change. The window is the one place the site sets text in
-Inter, the app's interface face: `fonts/inter-*.woff2` are Latin subsets of the
-TTFs the app bundles, with `LICENSE-Inter.txt` beside them.
+those files or icons change.
+
+The Inter faces in `assets/fonts/` (400, its italic, 500, 600, 700) are subsets of the TTFs
+the app bundles, cut with `pyftsubset` to Latin, punctuation and arrows, keeping `kern`,
+`calt`, `tnum`, `case`, `zero`, `ss01`, `ss03`, `cv11` and `frac`; `LICENSE-Inter.txt` ships
+beside them. The mockup sets its interface in the same files.
 
 The JetBrains Mono faces in `assets/fonts/` are subsets of the TTFs the app
 bundles (`crates/weep/assets/fonts`), cut with `pyftsubset` to Latin, arrows,
