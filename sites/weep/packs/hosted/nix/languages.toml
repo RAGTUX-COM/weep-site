@@ -1,0 +1,21 @@
+# Nix: the grammar, comment marks, folds and nil.
+
+[[language]]
+id = "nix"
+name = "Nix"
+extensions = ["nix"]
+grammar = "nix"
+line_comment = "# "
+block_comment = ["/*", "*/"]
+servers = ["nil"]
+
+[[server]]
+id = "nil"
+name = "nil"
+programs = [{ name = "nil" }]
+root_markers = ["flake.nix", "default.nix", "shell.nix"]
+roots = "marker"
+settings = "nix.nil"
+section = "nil"
+optional = true
+install = { line = "nix profile install nixpkgs#nil" }

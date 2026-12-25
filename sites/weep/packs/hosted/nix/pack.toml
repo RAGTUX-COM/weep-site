@@ -1,0 +1,4 @@
+id = "nix"
+name = "Nix"
+version = "0.1.0"
+description = "Nix: the grammar, comments, folds and nil"
