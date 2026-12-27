@@ -12,6 +12,6 @@
     "watch": "node tools/packs.mjs && node build.mjs weep --serve --watch"
   },
   "dependencies": {
-    "marked": "^18.4.0"
+    "marked": "^18.4.1"
   }
 }
