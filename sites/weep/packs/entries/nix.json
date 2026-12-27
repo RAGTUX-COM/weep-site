@@ -1,0 +1,14 @@
+{
+  "id": "nix",
+  "name": "Nix",
+  "version": "0.1.0",
+  "description": "Nix: the grammar, comments, folds and nil",
+  "capabilities": {},
+  "archive": {
+    "url": "https://weep.cc/packs/nix-0.1.0.zip",
+    "size": 88071,
+    "sha256": "9147223f688a249eaeaef219f86b5801fd906a7c061d1e681f08846af744a78c"
+  },
+  "license": "MIT",
+  "source": "https://github.com/RAGTUX-COM/weep-site/tree/main/sites/weep/packs/hosted/nix"
+}

@@ -1,0 +1,50 @@
+# Docker: Dockerfile and Containerfile with tree-sitter highlighting, folds,
+# and dockerfile-language-server; Docker Compose files with
+# @microsoft/compose-language-service (leaving .yml/.yaml unclaimed for a
+# YAML pack).
+
+[[language]]
+id = "dockerfile"
+name = "Dockerfile"
+extensions = ["dockerfile", "containerfile"]
+file_names = ["Dockerfile", "Containerfile"]
+grammar = "dockerfile"
+line_comment = "# "
+servers = ["dockerfile-language-server"]
+
+[[language]]
+id = "dockercompose"
+name = "Docker Compose"
+file_names = [
+    "compose.yml",
+    "compose.yaml",
+    "docker-compose.yml",
+    "docker-compose.yaml",
+]
+line_comment = "# "
+servers = ["docker-compose-language-service"]
+
+[[server]]
+id = "dockerfile-language-server"
+name = "Dockerfile Language Server"
+programs = [{ name = "docker-langserver", args = ["--stdio"] }]
+root_markers = ["Dockerfile", "Containerfile"]
+roots = "marker"
+settings = "docker.languageserver"
+section = "docker.languageserver"
+optional = true
+install = { line = "npm install -g dockerfile-language-server-nodejs", into_folder = { manager = "npm", packages = ["dockerfile-language-server-nodejs"] } }
+
+[[server]]
+id = "docker-compose-language-service"
+name = "Docker Compose Language Server"
+programs = [{ name = "docker-compose-langserver", args = ["--stdio"] }]
+root_markers = [
+    "compose.yml",
+    "compose.yaml",
+    "docker-compose.yml",
+    "docker-compose.yaml",
+]
+roots = "marker"
+optional = true
+install = { line = "npm install -g @microsoft/compose-language-service", into_folder = { manager = "npm", packages = ["@microsoft/compose-language-service"] } }

@@ -1,0 +1,14 @@
+{
+  "id": "docker",
+  "name": "Docker",
+  "version": "0.1.0",
+  "description": "Dockerfile and Docker Compose: the grammar, comments and language servers",
+  "capabilities": {},
+  "archive": {
+    "url": "https://weep.cc/packs/docker-0.1.0.zip",
+    "size": 54611,
+    "sha256": "a3b73d5508e221c31776e9bf89e10769f40b3478ac4552495ee0cd8b7fb6a0af"
+  },
+  "license": "MIT",
+  "source": "https://github.com/RAGTUX-COM/weep-site/tree/main/sites/weep/packs/hosted/docker"
+}

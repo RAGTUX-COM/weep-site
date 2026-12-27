@@ -1,0 +1,4 @@
+id = "docker"
+name = "Docker"
+version = "0.1.0"
+description = "Dockerfile and Docker Compose: the grammar, comments and language servers"
